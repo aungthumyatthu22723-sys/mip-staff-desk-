@@ -37,8 +37,12 @@ Deliver a working Android APK while keeping recurring infrastructure spend at $0
 ## Current status
 - Blueprint recorded on branch `blueprint/v1-bootstrap`.
 - Netlify configuration and Firebase-protected API function are present.
-- The ZIP source has not yet been audited by a successful CI run.
-- No Netlify site URL, live Firebase sign-in test, Android signing key, or APK has been confirmed yet.
+- The uploaded ZIP does not contain `src/data/lawsData.ts`, although both the Laws tab and App import it. A reconstructed, source-linked module now lives at `overrides/src/data/lawsData.ts`; the original ZIP is left unchanged.
+- The reconstructed dataset has 19 historical/current reference entries. Repeal claims are tied to cited repeal sections; uncertain current effect is labelled for verification. Some English copies are archival or unofficial translations.
+- Vite 8.4.1 required a compatible esbuild 0.27/0.28 peer; the branch build commands align esbuild to `^0.28.2` before install.
+- The PWA manifest is already configured in `vite.config.ts` through `vite-plugin-pwa`, with 192px, 512px and maskable icon assets present.
+- The latest source-audit workflow now copies the overlay into the extracted app and is running. The production build has not yet been confirmed successful.
+- No Netlify site URL, live Firebase sign-in test, Android signing key, or APK has been confirmed yet. TWA packaging must wait for a live HTTPS origin and Digital Asset Links.
 
 ## Next action
 Run the source-audit workflow on this branch. Use its report to determine whether the existing app is already PWA-ready and whether the web build succeeds before adding TWA packaging.
