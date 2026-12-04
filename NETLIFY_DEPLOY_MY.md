@@ -29,7 +29,7 @@ Open **Project configuration → Environment variables** and add these server-si
 |---|---|---|
 | `FIREBASE_PROJECT_ID` | Yes | The `projectId` value from the Firebase web config already in this repository |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Yes | The complete JSON private-key file for a Firebase service account from the same project |
-| `ALLOWED_STAFF_EMAILS` | Yes | Comma-separated, lowercase Google email addresses allowed to call the API |
+| `ALLOWED_STAFF_EMAILS` | Yes | Comma-separated, lowercase Google email addresses allowed to call the API. Include the initial administrator account and only approved staff. |
 | `ENABLE_GEMINI_AI` | No | Leave unset or set to `false` until the data-privacy decision is made |
 | `GEMINI_API_KEY` | No | Only add after deciding to enable Gemini and accepting the Free-tier data terms |
 
