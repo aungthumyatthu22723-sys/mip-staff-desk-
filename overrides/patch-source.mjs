@@ -10,6 +10,7 @@ const replacements = [
   ['src/components/KnowledgeTab.tsx', [
     ['မြန်မာ လဝက ဝန်ထမ်း ရာထူးအဆင့်ဆင့်', 'HR အတည်ပြု ရာထူးအမည်များ'],
     ['Official Myanmar MIP Rank Hierarchy', 'HR-Confirmed MIP Post Titles'],
+    ['Object.keys(FUNCTIONAL_ROLES).map((rId) => {', '(Object.keys(FUNCTIONAL_ROLES) as FunctionalRoleId[]).map((rId) => {'],
     ['လူဝင်မှုကြီးကြပ်ရေးနှင့် ပြည်သူ့အင်အားဝန်ကြီးဌာန၏ တရားဝင် အမှုထမ်း (၄) ဆင့်နှင့် အရာထမ်း (၆) ဆင့် ရာထူးအခေါ်အဝေါ်များ ဖြစ်ပါသည်။', 'တရားဝင် ရာထူးအမည်များကို HR အတည်ပြု ခန့်အပ်စာနှင့် ဝန်ထမ်းမှတ်တမ်းအတိုင်းသာ ထည့်သွင်းပါ။ ဤအက်ပ်တွင် အတည်ပြုထားသော ရာထူးအဆင့်စာရင်း မပါဝင်ပါ။'],
     ['Authentic Non-Gazetted (Staff) and Gazetted (Officer) civil service ranks of the Ministry of Immigration & Population.', 'Enter the exact post title from the HR-confirmed appointment record; this app does not publish an official rank list.'],
     ['၀၃။ လူဝင်မှုကြီးကြပ်ရေးနှင့် ပြည်သူ့အင်အားဝန်ကြီးဌာန — ဦးစီးဌာန (၄) ခု', '၀၃။ လုပ်ငန်းဆိုင်ရာ အဓိကကဏ္ဍ (၄) ခု'],
