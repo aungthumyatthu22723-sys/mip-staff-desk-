@@ -44,17 +44,20 @@ jobs:
           test -s overrides/src/data/caseDeskData.ts
           test -s overrides/src/data/learningData.ts
           test -s overrides/src/data/workflowsData.ts
+          test -s overrides/server/auth.ts
           test -s overrides/patch-source.mjs
           mkdir -p app
           unzip -oq mip-staff-desk-verified.zip -d app
           mkdir -p app/src/data
           cp overrides/src/data/*.ts app/src/data/
+          node overrides/patch-source.mjs app
+          cp overrides/server/auth.ts app/server/auth.ts
+          test -s app/server/auth.ts
           test -s app/src/data/lawsData.ts
           test -s app/src/data/caseDeskData.ts
           test -s app/src/data/learningData.ts
           test -s app/src/data/workflowsData.ts
           node --check overrides/patch-source.mjs
-          node overrides/patch-source.mjs app
 
           {
             echo "# MIP Staff Desk source audit"
