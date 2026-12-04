@@ -44,7 +44,7 @@ Netlify Functions က Firebase ID Token ကို verify လုပ်ဖို�
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Download လုပ်ထားသော Service Account JSON ဖိုင်၏ အကြောင်းအရာ အပြည့်အစုံ |
 | `ALLOWED_STAFF_EMAILS` | API သုံးခွင့်ပေးမည့် staff Google email များကို comma ဖြင့် ခွဲရေးရန် |
 
-`ALLOWED_STAFF_EMAILS` မထည့်ထားလျှင် API သည် ပိတ်ထားမည်။ ထို့ကြောင့် လက်တွေ့အသုံးပြုမည့် ဝန်ထမ်းစာရင်းကိုသာ ထည့်ပါ။
+`ALLOWED_STAFF_EMAILS` မထည့်ထားလျှင် API သည် ပိတ်ထားမည်။ App ၏ ပထမဆုံး Administrator account နှင့် ခွင့်ပြုမည့် staff account များကိုသာ comma ဖြင့် ခွဲထည့်ပါ။ ထိုစာရင်းကို App အတွင်းရှိ Firestore Allowlist နှင့်လည်း သီးခြားညှိထားပါ။
 
 Google က Service Account private key များကို အလွန်လုံခြုံစွာ ထိန်းသိမ်းရန် အကြံပြုထားသည်။ အသေးစိတ်ကို [Firebase Admin SDK setup](https://firebase.google.com/docs/admin/setup) တွင် ဖတ်ပါ။
 
