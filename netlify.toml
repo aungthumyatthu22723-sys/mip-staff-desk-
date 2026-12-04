@@ -1,5 +1,5 @@
 [build]
-  command = "rm -rf app && mkdir -p app && unzip -oq mip-staff-desk-verified.zip -d app && cp app/firebase-applet-config.json firebase-applet-config.json && cd app && npm pkg set 'devDependencies.esbuild=^0.28.2' && npm install --include=dev --no-audit --no-fund && npm run build"
+  command = "rm -rf app && mkdir -p app && unzip -oq mip-staff-desk-verified.zip -d app && mkdir -p app/src/data && cp overrides/src/data/lawsData.ts app/src/data/lawsData.ts && node -e \"const fs=require('fs'); const p='app/src/components/LawsTab.tsx'; let s=fs.readFileSync(p,'utf8'); s=s.replace('21 Official Legal & Notice Sources','21 Legal Texts & Reference Sources').replace('တရားဝင် ဥပဒေနှင့် ရင်းမြစ် (၂၁) ခု','ဥပဒေစာသားနှင့် ကိုးကားရင်းမြစ် (၂၁) ခု'); fs.writeFileSync(p,s);\" && cp app/firebase-applet-config.json firebase-applet-config.json && cd app && npm pkg set 'devDependencies.esbuild=^0.28.2' && npm install --include=dev --no-audit --no-fund && npm run build"
   publish = "app/dist"
   functions = "netlify/functions"
 
