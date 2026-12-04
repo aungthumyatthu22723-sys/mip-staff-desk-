@@ -10,6 +10,11 @@ on:
       - "netlify.toml"
       - "netlify/functions/**"
       - "overrides/**"
+      - "firestore.rules"
+      - "firebase.json"
+      - "FIREBASE_SETUP_MY.md"
+      - "NETLIFY_DEPLOY_MY.md"
+      - "BLUEPRINT.md"
   workflow_dispatch:
 
 permissions:
@@ -58,6 +63,10 @@ jobs:
           test -s app/src/data/learningData.ts
           test -s app/src/data/workflowsData.ts
           node --check overrides/patch-source.mjs
+          grep -q "FIREBASE_SERVICE_ACCOUNT_JSON" overrides/server/auth.ts
+          grep -q "ALLOWED_STAFF_EMAILS" overrides/server/auth.ts
+          grep -q "ENABLE_GEMINI_AI" overrides/patch-source.mjs
+          grep -q "exists(/databases/\\$(database)/documents/appConfig/accessControl)" firestore.rules
 
           {
             echo "# MIP Staff Desk source audit"
