@@ -43,6 +43,7 @@ jobs:
           test -s overrides/src/data/lawsData.ts
           test -s overrides/src/data/caseDeskData.ts
           test -s overrides/src/data/learningData.ts
+          test -s overrides/src/data/workflowsData.ts
           test -s overrides/patch-source.mjs
           mkdir -p app
           unzip -oq mip-staff-desk-verified.zip -d app
@@ -51,6 +52,7 @@ jobs:
           test -s app/src/data/lawsData.ts
           test -s app/src/data/caseDeskData.ts
           test -s app/src/data/learningData.ts
+          test -s app/src/data/workflowsData.ts
           node --check overrides/patch-source.mjs
           node overrides/patch-source.mjs app
 
