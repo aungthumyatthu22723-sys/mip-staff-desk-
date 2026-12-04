@@ -34,6 +34,10 @@ jobs:
           unzip -oq mip-staff-desk-verified.zip -d app
           test -f app/package.json
           test -f app/firebase-applet-config.json
+          if [ ! -f app/src/data/lawsData.ts ]; then
+            echo "::error::Missing app/src/data/lawsData.ts. Restore this legal-data module from the complete source before building."
+            exit 1
+          fi
           node scripts/patch-build-dependencies.mjs app/package.json
 
       - name: Install dependencies and build
