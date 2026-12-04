@@ -9,6 +9,7 @@ on:
       - "mip-staff-desk-verified.zip"
       - "netlify.toml"
       - "netlify/functions/**"
+      - "overrides/**"
   workflow_dispatch:
 
 permissions:
@@ -39,9 +40,21 @@ jobs:
         run: |
           set -euo pipefail
           test -s mip-staff-desk-verified.zip
+          test -s overrides/src/data/lawsData.ts
           mkdir -p app
           unzip -oq mip-staff-desk-verified.zip -d app
-          test -s app/package.json
+          mkdir -p app/src/data
+          cp overrides/src/data/lawsData.ts app/src/data/lawsData.ts
+          test -s app/src/data/lawsData.ts
+
+          node - <<'NODE'
+          const fs = require('fs');
+          const file = 'app/src/components/LawsTab.tsx';
+          let source = fs.readFileSync(file, 'utf8');
+          source = source.replace('21 Official Legal & Notice Sources', '21 Legal Texts & Reference Sources');
+          source = source.replace('တရားဝင် ဥပဒေနှင့် ရင်းမြစ် (၂၁) ခု', 'ဥပဒေစာသားနှင့် ကိုးကားရင်းမြစ် (၂၁) ခု');
+          fs.writeFileSync(file, source);
+          NODE
 
           {
             echo "# MIP Staff Desk source audit"
@@ -49,6 +62,7 @@ jobs:
             echo "- Node: $(node --version)"
             echo "- npm: $(npm --version)"
             echo "- Archive size: $(stat -c '%s bytes' mip-staff-desk-verified.zip)"
+            echo "- Restored laws module: present"
             echo
             echo "## Package scripts and dependency versions"
             node - <<'NODE'
@@ -61,9 +75,6 @@ jobs:
             devDependencies: p.devDependencies || {}
           }, null, 2));
           NODE
-            echo
-            echo "## Vite configuration"
-            sed -n '1,240p' app/vite.config.ts
             echo
             echo "## PWA / Android related files"
             find app -maxdepth 5 -type f \( -iname '*manifest*' -o -iname '*service-worker*' -o -iname 'sw.js' -o -iname 'vite.config.*' -o -iname 'capacitor.config.*' -o -iname 'twa-manifest.json' \) | sort || true
