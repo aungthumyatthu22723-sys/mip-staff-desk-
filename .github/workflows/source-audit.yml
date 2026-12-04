@@ -1,0 +1,116 @@
+name: MIP Staff Desk source audit
+
+on:
+  push:
+    branches:
+      - blueprint/v1-bootstrap
+    paths:
+      - ".github/workflows/source-audit.yml"
+      - "mip-staff-desk-verified.zip"
+      - "netlify.toml"
+      - "netlify/functions/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mip-staff-desk-source-audit
+  cancel-in-progress: true
+
+jobs:
+  source-audit:
+    name: Inspect source and verify web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+
+      - name: Extract and inspect application archive
+        id: inspect
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s mip-staff-desk-verified.zip
+          mkdir -p app
+          unzip -oq mip-staff-desk-verified.zip -d app
+          test -s app/package.json
+
+          {
+            echo "# MIP Staff Desk source audit"
+            echo
+            echo "- Node: $(node --version)"
+            echo "- npm: $(npm --version)"
+            echo "- Archive size: $(stat -c '%s bytes' mip-staff-desk-verified.zip)"
+            echo
+            echo "## Package scripts and dependency names"
+            node - <<'NODE'
+          const p = require("./app/package.json");
+          console.log(JSON.stringify({
+            name: p.name,
+            version: p.version,
+            scripts: p.scripts || {},
+            dependencies: Object.keys(p.dependencies || {}),
+            devDependencies: Object.keys(p.devDependencies || {})
+          }, null, 2));
+          NODE
+            echo
+            echo "## PWA / Android related files"
+            find app -maxdepth 5 -type f \( -iname '*manifest*' -o -iname '*service-worker*' -o -iname 'sw.js' -o -iname 'vite.config.*' -o -iname 'capacitor.config.*' -o -iname 'twa-manifest.json' \) | sort || true
+            echo
+            echo "## App file inventory (first 250 files)"
+            find app -maxdepth 4 -type f ! -path '*/node_modules/*' | sort | head -250
+          } | tee source-audit.txt | tee -a "$GITHUB_STEP_SUMMARY"
+
+          echo
+          echo "## Firebase config presence (values are not printed)"
+          find app -maxdepth 4 -type f \( -iname '*firebase*config*.json' -o -iname 'google-services.json' \) -print
+
+          echo
+          echo "## Netlify function references"
+          grep -nE 'requireFirebaseAuth|runAi|firebase' netlify/functions/api.mjs || true
+
+      - name: Install application dependencies
+        id: install
+        continue-on-error: true
+        working-directory: app
+        run: npm install --include=dev --no-audit --no-fund
+
+      - name: Run available checks
+        id: checks
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        working-directory: app
+        run: npm run check --if-present
+
+      - name: Build production web application
+        id: build
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        working-directory: app
+        run: npm run build
+
+      - name: Publish audit summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo
+            echo "## CI outcomes"
+            echo "- Extraction/inspection: ${{ steps.inspect.outcome }}"
+            echo "- Dependency install: ${{ steps.install.outcome }}"
+            echo "- Checks: ${{ steps.checks.outcome }}"
+            echo "- Production build: ${{ steps.build.outcome }}"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+          if [[ "${{ steps.inspect.outcome }}" != "success" || "${{ steps.install.outcome }}" != "success" || "${{ steps.build.outcome }}" != "success" ]]; then
+            echo "Source audit or web build did not pass. See the failed step logs."
+            exit 1
+          fi
