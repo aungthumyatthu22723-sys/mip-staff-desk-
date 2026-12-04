@@ -1,5 +1,5 @@
 [build]
-  command = "rm -rf app && mkdir -p app && unzip -oq mip-staff-desk-verified.zip -d app && cp app/firebase-applet-config.json firebase-applet-config.json && cd app && npm install --include=dev --no-audit --no-fund && npm run build"
+  command = "rm -rf app && mkdir -p app && unzip -oq mip-staff-desk-verified.zip -d app && node scripts/patch-build-dependencies.mjs app/package.json && cp app/firebase-applet-config.json firebase-applet-config.json && cd app && npm install --include=dev --no-audit --no-fund && npm run build"
   publish = "app/dist"
   functions = "netlify/functions"
 
