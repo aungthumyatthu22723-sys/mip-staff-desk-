@@ -1,0 +1,42 @@
+name: Inspect missing laws data module
+
+on:
+  push:
+    branches:
+      - blueprint/v1-bootstrap
+    paths:
+      - ".github/workflows/inspect-missing-module.yml"
+      - "mip-staff-desk-verified.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract application sources
+        run: |
+          set -euo pipefail
+          mkdir -p app
+          unzip -oq mip-staff-desk-verified.zip -d app
+          echo "## Source directory listing"
+          find app/src -maxdepth 3 -type f | sort
+          echo "## LAWS_COMPENDIUM references"
+          grep -R -n -C 5 "LAWS_COMPENDIUM" app/src || true
+          echo "## lawsData references"
+          grep -R -n -C 3 "lawsData" app --exclude-dir=node_modules || true
+          echo "## LawsTab component"
+          sed -n '1,260p' app/src/components/LawsTab.tsx
+          echo "## App entry and imports"
+          sed -n '1,240p' app/src/App.tsx
+          echo "## Project status notes"
+          for f in app/docs/STATUS.md app/docs/DEPLOYMENT_MY.md app/README.md; do
+            if [ -f "$f" ]; then
+              echo "--- $f ---"
+              sed -n '1,220p' "$f"
+            fi
+          done
