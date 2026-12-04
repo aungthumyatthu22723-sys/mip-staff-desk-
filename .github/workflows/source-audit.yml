@@ -41,20 +41,18 @@ jobs:
           set -euo pipefail
           test -s mip-staff-desk-verified.zip
           test -s overrides/src/data/lawsData.ts
+          test -s overrides/src/data/caseDeskData.ts
+          test -s overrides/src/data/learningData.ts
+          test -s overrides/patch-source.mjs
           mkdir -p app
           unzip -oq mip-staff-desk-verified.zip -d app
           mkdir -p app/src/data
-          cp overrides/src/data/lawsData.ts app/src/data/lawsData.ts
+          cp overrides/src/data/*.ts app/src/data/
           test -s app/src/data/lawsData.ts
-
-          node - <<'NODE'
-          const fs = require('fs');
-          const file = 'app/src/components/LawsTab.tsx';
-          let source = fs.readFileSync(file, 'utf8');
-          source = source.replace('21 Official Legal & Notice Sources', '21 Legal Texts & Reference Sources');
-          source = source.replace('တရားဝင် ဥပဒေနှင့် ရင်းမြစ် (၂၁) ခု', 'ဥပဒေစာသားနှင့် ကိုးကားရင်းမြစ်');
-          fs.writeFileSync(file, source);
-          NODE
+          test -s app/src/data/caseDeskData.ts
+          test -s app/src/data/learningData.ts
+          node --check overrides/patch-source.mjs
+          node overrides/patch-source.mjs app
 
           {
             echo "# MIP Staff Desk source audit"
@@ -102,12 +100,12 @@ jobs:
         working-directory: app
         run: npm install --include=dev --no-audit --no-fund
 
-      - name: Run available checks
-        id: checks
+      - name: Run TypeScript validation
+        id: lint
         if: steps.install.outcome == 'success'
         continue-on-error: true
         working-directory: app
-        run: npm run check --if-present
+        run: npm run lint
 
       - name: Build production web application
         id: build
@@ -126,11 +124,11 @@ jobs:
             echo "- Extraction/inspection: ${{ steps.inspect.outcome }}"
             echo "- Version alignment: ${{ steps.align.outcome }}"
             echo "- Dependency install: ${{ steps.install.outcome }}"
-            echo "- Checks: ${{ steps.checks.outcome }}"
+            echo "- TypeScript validation: ${{ steps.lint.outcome }}"
             echo "- Production build: ${{ steps.build.outcome }}"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-          if [[ "${{ steps.inspect.outcome }}" != "success" || "${{ steps.align.outcome }}" != "success" || "${{ steps.install.outcome }}" != "success" || "${{ steps.build.outcome }}" != "success" ]]; then
+          if [[ "${{ steps.inspect.outcome }}" != "success" || "${{ steps.align.outcome }}" != "success" || "${{ steps.install.outcome }}" != "success" || "${{ steps.lint.outcome }}" != "success" || "${{ steps.build.outcome }}" != "success" ]]; then
             echo "Source audit or web build did not pass. See the failed step logs."
             exit 1
           fi
