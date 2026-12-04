@@ -41,8 +41,13 @@ Deliver a working Android APK while keeping recurring infrastructure spend at $0
 - The reconstructed dataset has 19 historical/current reference entries. Repeal claims are tied to cited repeal sections; uncertain current effect is labelled for verification. Some English copies are archival or unofficial translations.
 - Vite 8.4.1 required a compatible esbuild 0.27/0.28 peer; the branch build commands align esbuild to `^0.28.2` before install.
 - The PWA manifest is already configured in `vite.config.ts` through `vite-plugin-pwa`, with 192px, 512px and maskable icon assets present.
-- The latest source-audit workflow now copies the overlay into the extracted app and is running. The production build has not yet been confirmed successful.
-- No Netlify site URL, live Firebase sign-in test, Android signing key, or APK has been confirmed yet. TWA packaging must wait for a live HTTPS origin and Digital Asset Links.
+- GitHub Actions source audit passed on 2026-12-04: dependency install, TypeScript `tsc --noEmit`, Vite production build and PWA precache completed successfully. A subsequent security-hardening change is being revalidated separately.
+- The PWA build generated a service worker/precache (11 entries, approx. 1.2 MiB) and app icon assets are present.
+- The Netlify Functions Firebase Admin handler was corrected for non-Google hosting: it now requires a Firebase service-account JSON secret and the matching project ID. The API also fails closed if `ALLOWED_STAFF_EMAILS` is missing.
+- Firestore rules were added at the repository root and changed to fail closed when `appConfig/accessControl` is missing. The client access check follows the same default-deny behavior. These rules still need to be published in the actual Firebase project; committing the file does not deploy it.
+- Gemini AI is disabled by default through an explicit `ENABLE_GEMINI_AI=true` opt-in. The app can transmit applicant photos/audio/case descriptions to Gemini; Free-tier content may be used to improve Google's products, so production personal data must not be sent without approved data terms and owner authorization.
+- No Netlify site URL, live Firebase sign-in/Firestore test, Android signing key, or APK has been confirmed yet. TWA packaging must wait for a live HTTPS origin and Digital Asset Links.
+- Deployment instructions are in `NETLIFY_DEPLOY_MY.md` and `FIREBASE_SETUP_MY.md`.
 
 ## Next action
 Run the source-audit workflow on this branch. Use its report to determine whether the existing app is already PWA-ready and whether the web build succeeds before adding TWA packaging.
