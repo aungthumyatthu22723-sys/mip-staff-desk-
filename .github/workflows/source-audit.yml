@@ -52,7 +52,7 @@ jobs:
           const file = 'app/src/components/LawsTab.tsx';
           let source = fs.readFileSync(file, 'utf8');
           source = source.replace('21 Official Legal & Notice Sources', '21 Legal Texts & Reference Sources');
-          source = source.replace('တရားဝင် ဥပဒေနှင့် ရင်းမြစ် (၂၁) ခု', 'ဥပဒေစာသားနှင့် ကိုးကားရင်းမြစ် (၂၁) ခု');
+          source = source.replace('တရားဝင် ဥပဒေနှင့် ရင်းမြစ် (၂၁) ခု', 'ဥပဒေစာသားနှင့် ကိုးကားရင်းမြစ်');
           fs.writeFileSync(file, source);
           NODE
 
