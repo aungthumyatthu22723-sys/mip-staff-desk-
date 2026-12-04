@@ -6,8 +6,8 @@ import type { CaseServiceDef, FunctionalRoleDef, FunctionalRoleId, ServiceId } f
  * authenticated government SOPs or an official staff-rank schedule.
  */
 
-export const CASE_STATUS_OPTIONS = ['မစစ်ဆေးရသေး', 'စိစစ်ဆဲ', 'အထက်တင်ပြရန်', 'ပြီးစီး', 'ပယ်ဖျက်'] as const;
-export const DOC_STATUS_OPTIONS = ['မစစ်ဆေးရသေး', 'ပြည့်စုံ', 'မပြည့်စုံ', 'အတည်ပြုရန်လို', 'မသက်ဆိုင်'] as const;
+export const CASE_STATUS_OPTIONS: string[] = ['မစစ်ဆေးရသေး', 'စိစစ်ဆဲ', 'အထက်တင်ပြရန်', 'ပြီးစီး', 'ပယ်ဖျက်'];
+export const DOC_STATUS_OPTIONS: string[] = ['မစစ်ဆေးရသေး', 'ပြည့်စုံ', 'မပြည့်စုံ', 'အတည်ပြုရန်လို', 'မသက်ဆိုင်'];
 export const QUESTION_ANSWERS = ['မစစ်ဆေးရသေး', 'ဟုတ်ကဲ့', 'မဟုတ်ပါ', 'အတည်ပြုရန်လို', 'မသက်ဆိုင်'] as const;
 
 export const OFFICE_TYPES = [
